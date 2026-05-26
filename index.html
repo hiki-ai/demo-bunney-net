@@ -2,59 +2,58 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bunny Demo</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Bunny Video Demo</title>
 
 <style>
+
 body{
 margin:0;
-background:#0f0f0f;
-color:white;
-font-family:Arial;
+background:#111;
 display:flex;
 justify-content:center;
 align-items:center;
 height:100vh;
+font-family:Arial;
 }
 
-.box{
+.container{
 width:90%;
 max-width:1000px;
-background:#181818;
-padding:20px;
-border-radius:20px;
 }
 
 video{
 width:100%;
 border-radius:15px;
+box-shadow:0 0 20px rgba(255,255,255,.1);
 }
 
 h1{
+color:white;
 text-align:center;
+margin-bottom:20px;
 }
+
 </style>
 </head>
 
-<body oncontextmenu="return false">
+<body>
 
-<div class="box">
+<div class="container">
 
-<h1>Protected Course Demo</h1>
+<h1>Bunny.net Video Demo</h1>
 
-<video controls controlsList="nodownload">
-<source src="https://76fffouv.b-cdn.net/Full%20Video_%20Samayama%20Song%20_%20Hi%20Nanna%20_%20Nani%2CMrunal%20Thakur%20_%20Shouryuv%20_%20Hesham%20Abdul%20Wahab.mp4"
+<video controls autoplay>
+
+<source
+src="https://76fffouv.b-cdn.net/Full%20Video_%20Samayama%20Song%20_%20Hi%20Nanna%20_%20Nani%2CMrunal%20Thakur%20_%20Shouryuv%20_%20Hesham%20Abdul%20Wahab.mp4"
 type="video/mp4">
+
 </video>
 
 </div>
-
-
-<script>
-
-
-
-</script>
 
 </body>
 </html>
