@@ -1,232 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>EduStream DRM Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bunny Demo</title>
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-}
-
 body{
+margin:0;
 background:#0f0f0f;
 color:white;
-}
-
-nav{
+font-family:Arial;
 display:flex;
-justify-content:space-between;
-padding:20px 40px;
-background:#111;
-border-bottom:1px solid #222;
+justify-content:center;
+align-items:center;
+height:100vh;
 }
 
-.logo{
-font-size:28px;
-font-weight:bold;
-color:#a855f7;
-}
-
-.btn{
-background:#a855f7;
-padding:10px 25px;
-border:none;
-border-radius:8px;
-color:white;
-cursor:pointer;
-}
-
-.hero{
-padding:80px 20px;
-text-align:center;
-}
-
-.hero h1{
-font-size:50px;
-margin-bottom:15px;
-}
-
-.hero p{
-color:#bbb;
-margin-bottom:25px;
-}
-
-.player-box{
+.box{
 width:90%;
 max-width:1000px;
-margin:auto;
 background:#181818;
 padding:20px;
 border-radius:20px;
 }
 
-iframe{
-border:none;
-border-radius:12px;
-}
-
-.course{
-margin-top:30px;
-padding:20px;
-background:#181818;
+video{
+width:100%;
 border-radius:15px;
 }
 
-.watermark{
-position:fixed;
-bottom:20px;
-right:20px;
-opacity:.25;
-font-size:18px;
-pointer-events:none;
-}
-
-.warning{
-display:none;
-position:fixed;
-top:0;
-left:0;
-width:100%;
-padding:15px;
-background:red;
+h1{
 text-align:center;
-z-index:999;
 }
-
 </style>
 </head>
 
 <body oncontextmenu="return false">
 
-<div class="warning" id="warn">
-Screen recording or inspect detected!
-</div>
+<div class="box">
 
-<nav>
-<div class="logo">EduStream</div>
-<button class="btn">Login</button>
-</nav>
+<h1>Protected Course Demo</h1>
 
+<video controls controlsList="nodownload">
+<source src="https://76fffouv.b-cdn.net/Full%20Video_%20Samayama%20Song%20_%20Hi%20Nanna%20_%20Nani%2CMrunal%20Thakur%20_%20Shouryuv%20_%20Hesham%20Abdul%20Wahab.mp4"
+type="video/mp4">
+</video>
 
-<section class="hero">
-
-<h1>Premium Protected Course</h1>
-
-<p>
-Streaming powered by Bunny CDN
-</p>
-
-</section>
-
-
-<div class="player-box">
-
-<iframe
-src="YOUR_BUNNY_EMBED_LINK"
-width="100%"
-height="550"
-allowfullscreen>
-</iframe>
-
-<div class="course">
-
-<h2>React Full Course</h2>
-
-<br>
-
-<p>
-✔ Protected Streaming <br>
-✔ Right Click Disabled <br>
-✔ Inspect Block <br>
-✔ Watermark Protection
-</p>
-
-</div>
-
-</div>
-
-<div class="watermark">
-Demo User | Protected
 </div>
 
 
 <script>
 
-// Right click disable
+// right click block
 document.addEventListener(
 "contextmenu",
 e=>e.preventDefault()
 );
 
-
-// Inspect disable
+// inspect block
 document.addEventListener(
 'keydown',
-function(e){
+e=>{
 
 if(
 e.key==="F12" ||
-
-(e.ctrlKey &&
-e.shiftKey &&
-e.key==="I") ||
-
-(e.ctrlKey &&
-e.shiftKey &&
-e.key==="J") ||
-
-(e.ctrlKey &&
-e.key==="U")
+(e.ctrlKey && e.shiftKey && e.key==="I")
 ){
-
 e.preventDefault();
-
-document.getElementById("warn")
-.style.display="block";
-
-}
-
-}
-);
-
-
-// Devtools detect
-setInterval(()=>{
-
-let start=Date.now();
-
-debugger;
-
-let end=Date.now();
-
-if(end-start>100){
-
-document.getElementById("warn")
-.style.display="block";
-
-}
-
-},1000);
-
-
-// Screenshot attempt warning
-document.addEventListener(
-'keyup',
-e=>{
-
-if(e.key==="PrintScreen"){
-
-alert(
-"Screenshot blocked (demo)"
-);
-
 }
 
 });
